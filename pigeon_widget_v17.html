@@ -446,15 +446,22 @@ const SPRITES = {
     requestAnimationFrame(tick);
   }
 
-  wrap.addEventListener('click', (e)=>{
-    e.stopPropagation();
-    if(state === 'caught' || state === 'spawning') return;
-    if(escapeCount >= escapeLimit){
-      catchPigeon();
-    } else {
-      dodgeOnClick();
-    }
-  });
+  function handlePigeonClick() {
+  if (state === 'caught' || state === 'spawning') return;
+  if (escapeCount >= escapeLimit) catchPigeon();
+  else dodgeOnClick();
+}
+
+wrap.addEventListener('click', e => {
+  e.stopPropagation();
+  handlePigeonClick();
+});
+
+window.addEventListener('message', e => {
+  if (e.data && e.data.type === 'simulatePigeonClick') {
+    handlePigeonClick();
+  }
+});
 
   function dodgeOnClick(){
     escapeCount++;
