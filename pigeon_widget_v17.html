@@ -466,7 +466,7 @@ const SPRITES = {
     wrap.style.transform += ' scale(0.85)';
     setTimeout(()=>{
       wrap.style.display = 'none';
-      ctaLink.click(); // открывает попап Тильды по href="#popup:..."
+      window.parent.postMessage({ type: 'openPigeonPopup', popup: 'subscription' }, '*'); // открывает попап Тильды по href="#popup:..."
     }, 300);
   }
 
