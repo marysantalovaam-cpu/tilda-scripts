@@ -470,6 +470,17 @@ const SPRITES = {
     }, 300);
   }
 
+  function sendPigeonPosition() {
+  const wrap = document.getElementById('pigeon-wrap');
+  const rect = wrap.getBoundingClientRect();
+  window.parent.postMessage({
+    type: 'pigeonPosition',
+    x: rect.left, y: rect.top, width: rect.width, height: rect.height
+  }, '*');
+  requestAnimationFrame(sendPigeonPosition);
+}
+sendPigeonPosition();
+
   setFrame('perch_left','left');
   const startPt = randomViewportPoint();
   pos.x = startPt.x; pos.y = startPt.y;
